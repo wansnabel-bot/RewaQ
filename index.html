@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رواق | RewaQ - من الصفر للمفتاح</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --secondary-dark: #1e293b;
+            --accent-gold: #d97706;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+            --whatsapp-green: #25D366;
+            --phone-blue: #0284c7;
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary-dark);
+            overflow-x: hidden;
+        }
+
+        .en-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* الهيدر */
+        header {
+            background: rgba(15, 23, 42, 0.96);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo-icon {
+            background: var(--accent-gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .logo-text .ar {
+            font-size: 1.4rem;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+
+        .logo-text .en {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 1.5rem 3rem;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #e2e8f0;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 1.8rem;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-wa {
+            background: var(--whatsapp-green);
+            color: #fff;
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-3px);
+            background: #1ebe57;
+        }
+
+        .btn-call {
+            background: var(--accent-gold);
+            color: #fff;
+        }
+
+        .btn-call:hover {
+            transform: translateY(-3px);
+            background: #b45309;
+        }
+
+        /* الأقسام */
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title span {
+            color: var(--accent-gold);
+        }
+
+        /* شبكة البنود جنب بعض */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .item-box {
+            background: #fff;
+            padding: 1.6rem 1rem;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .item-box:hover {
+            transform: translateY(-6px);
+            background: var(--primary-dark);
+            color: #fff;
+        }
+
+        .item-emoji {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .item-box h3 {
+            font-size: 1.15rem;
+            font-weight: 900;
+        }
+
+        /* معرض الصور */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .portfolio-label {
+            position: absolute;
+            bottom: 0;
+            inset-inline: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            color: #fff;
+            padding: 1.2rem;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        /* قسم التواصل */
+        .contact-box {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2.5rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            margin-bottom: 3rem;
+        }
+
+        .phones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .phone-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .phone-card .num {
+            font-size: 1.35rem;
+            font-weight: 900;
+            direction: ltr;
+            display: block;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .card-btns {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .card-btns a {
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .c-call { background: var(--phone-blue); }
+        .c-wa { background: var(--whatsapp-green); }
+
+        /* الفوتر */
+        footer {
+            background: var(--primary-dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.8rem;
+            font-weight: 700;
+        }
+
+        footer strong { color: #fff; }
+
+        /* الأزرار العائمة */
+        .floating-widgets {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 9999;
+        }
+
+        .float-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.6rem;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .float-btn:hover { transform: scale(1.1); }
+        .float-wa { background: var(--whatsapp-green); }
+        .float-phone { background: var(--phone-blue); animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7); }
+            70% { box-shadow: 0 0 0 14px rgba(2, 132, 199, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+        }
+
+        /* قائمة أرقام الهاتف العائمة */
+        .phone-popup {
+            position: fixed;
+            bottom: 155px;
+            left: 22px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            width: 240px;
+            z-index: 9999;
+            display: none;
+        }
+
+        .phone-popup.active { display: block; }
+
+        .phone-popup h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.4rem;
+        }
+
+        .phone-popup a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.55rem 0.75rem;
+            background: var(--bg-light);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.45rem;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .phone-popup a:hover {
+            background: var(--phone-blue);
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: var(--primary-dark);
+                padding: 1.2rem;
+                text-align: center;
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">
+<img src="logo.jpg.jpg" alt="لوجو رواق" style="height: 62px; width: auto; border-radius: 8px; object-fit: contain;">                    <span class="ar">رواق</span>
+                    <span class="en en-font">RewaQ</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#work">شغلنا 👷‍♂️</a></li>
+                <li><a href="#portfolio">أعمالنا 📸</a></li>
+                <li><a href="#contact">كلمنا 📞</a></li>
+            </ul>
+
+            <div class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero" id="home">
+        <div>
+            <h1>رواق <span class="en-font">RewaQ</span> 🏗️</h1>
+            <p>تشطيب وبناء الفلل والبيوت من الصفر حتى تسليم المفتاح 🔑✨</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/201011937362?text=السلام%20عليكم%20مكتب%20رواق%20الهندسي" target="_blank" class="btn btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> واتساب مباشر
+                </a>
+                <a href="#contact" class="btn btn-call">
+                    <i class="fa-solid fa-phone"></i> أرقامنا
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- البنود جنب بعض بالإيموجي -->
+    <section id="work">
+        <h2 class="section-title">بنعملك <span>كل حاجة</span> من الصفر للمفتاح 🔑</h2>
+
+        <div class="items-grid">
+            <div class="item-box">
+                <span class="item-emoji">🏗️</span>
+                <h3>خرسانات ومباني</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">⚡</span>
+                <h3>تأسيس وتشطيب كهرباء</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">🚰</span>
+                <h3>تأسيس وتشطيب سباكة</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">🧱</span>
+                <h3>محارة وعزل</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">❄️</span>
+                <h3>تأسيس تكييفات</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">✨</span>
+                <h3>جبس بورد وأسقف</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">🔲</span>
+                <h3>سيراميك وبورسلين</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">🎨</span>
+                <h3>نقاشة ودهانات</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">🚪</span>
+                <h3>نجارة وألوميتال</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">🏛️</span>
+                <h3>واجهات ولاندسكيب</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">📐</span>
+                <h3>تصميم 3D وإشراف</h3>
+            </div>
+
+            <div class="item-box">
+                <span class="item-emoji">🔑</span>
+                <h3>تسليم مفتاح</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الأعمال -->
+    <section id="portfolio">
+        <h2 class="section-title">من <span>أعمالنا</span> 📸</h2>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="فيلا">
+                <div class="portfolio-label">🏡 تشطيب خارجي وواجهات</div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="تشطيب داخلي">
+                <div class="portfolio-label">🛋️ تشطيب داخلي متكامل</div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="فيلا خاصة">
+                <div class="portfolio-label">🔑 تسليم مفتاح</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact">
+        <div class="contact-box">
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">تواصل مع <span>رواق</span> 📞</h2>
+
+            <div class="phones-grid">
+                <div class="phone-card">
+                    <span class="num">01011937362</span>
+                    <div class="card-btns">
+                        <a href="tel:01011937362" class="c-call"><i class="fa-solid fa-phone"></i> اتصال</a>
+                        <a href="https://wa.me/201011937362" target="_blank" class="c-wa"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+                    </div>
+                </div>
+
+                <div class="phone-card">
+                    <span class="num">01099329536</span>
+                    <div class="card-btns">
+                        <a href="tel:01099329536" class="c-call"><i class="fa-solid fa-phone"></i> اتصال</a>
+                        <a href="https://wa.me/201099329536" target="_blank" class="c-wa"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+                    </div>
+                </div>
+
+                <div class="phone-card">
+                    <span class="num">01150097479</span>
+                    <div class="card-btns">
+                        <a href="tel:01150097479" class="c-call"><i class="fa-solid fa-phone"></i> اتصال</a>
+                        <a href="https://wa.me/201150097479" target="_blank" class="c-wa"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© <span id="year"></span> <strong>رواق | <span class="en-font">RewaQ</span></strong> - من الصفر للمفتاح 🔑</p>
+    </footer>
+
+    <!-- قائمة أرقام الهاتف العائمة -->
+    <div class="phone-popup" id="phonePopup">
+        <h4>
+            <span>اتصل بنا 📞</span>
+            <i class="fa-solid fa-xmark" id="closePopup" style="cursor: pointer;"></i>
+        </h4>
+        <a href="tel:01011937362"><span dir="ltr">01011937362</span> <i class="fa-solid fa-phone"></i></a>
+        <a href="tel:01099329536"><span dir="ltr">01099329536</span> <i class="fa-solid fa-phone"></i></a>
+        <a href="tel:01150097479"><span dir="ltr">01150097479</span> <i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <!-- الأيقونات العائمة -->
+    <div class="floating-widgets">
+        <button class="float-btn float-phone" id="phoneWidgetBtn" title="اتصال"><i class="fa-solid fa-phone"></i></button>
+        <a href="https://wa.me/201011937362" target="_blank" class="float-btn float-wa" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        const phoneWidgetBtn = document.getElementById('phoneWidgetBtn');
+        const phonePopup = document.getElementById('phonePopup');
+        const closePopup = document.getElementById('closePopup');
+
+        phoneWidgetBtn.addEventListener('click', () => phonePopup.classList.toggle('active'));
+        closePopup.addEventListener('click', () => phonePopup.classList.remove('active'));
+
+        document.addEventListener('click', (e) => {
+            if (!phonePopup.contains(e.target) && !phoneWidgetBtn.contains(e.target)) {
+                phonePopup.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
